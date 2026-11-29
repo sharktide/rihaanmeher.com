@@ -72,25 +72,29 @@
     <section class="content-section projects-section" id="research" aria-labelledby="research-heading">
       <div class="section-header">
         <div><h2 id="research-heading">Research</h2></div>
-        <p class="section-intro">Research in artificial intelligence and environmental science, from natural-disaster prediction to recyclable-material recognition.</p>
+        <p class="section-intro">Applied machine-learning research in environmental risk prediction and recyclable-material classification.</p>
       </div>
-      <div class="projects-grid">
+      <div class="projects-grid research-grid">
         <article class="software-entry project-card">
           <a class="project-card-media" href="https://climatestrikeai.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Visit ClimateStrike AI website"><img src="Screenshot%202026-11-20%20142542.png" alt="ClimateStrike AI application screenshot" loading="lazy" decoding="async"></a>
-          <h3>AI systems for early prediction of natural disasters</h3>
-          <p class="project-card-summary">Designed lightweight, efficient machine-learning systems for early prediction of natural disasters and developed <strong>ClimateStrike AI</strong>, an iOS application bringing the work into an accessible interface.</p>
-          <div class="project-card-details"><div><h4>Research focus</h4><p>Efficient predictive modeling and practical applications of AI in natural-disaster awareness.</p></div>
-            <div><h4>Application</h4><p>Built an accessible iOS experience for exploring the prediction system and making the research easier to understand and use.</p></div></div>
-          <div class="project-card-links"><a href="https://github.com/sharktide/ClimateStrike-App" target="_blank" rel="noopener noreferrer">Project repository <span aria-hidden="true">↗</span></a>
+          <h3>Early prediction of natural disasters using machine learning</h3>
+          <p class="project-card-summary"><strong>ClimateStrike AI.</strong> Investigated whether lightweight, hazard-specific neural networks can estimate the likelihood of natural disasters from environmental and geophysical measurements. The framework implements seven prediction families covering wildfires, riverine floods, pluvial floods, flash floods, earthquakes, hurricanes, and tornadoes. Each base model has an optional TrustNet companion that scores the inputs separately, with the application combining the two outputs to produce a risk estimate.</p>
+          <div class="project-card-details">
+            <div><h4>Methodology</h4><p>Trained TensorFlow/Keras models on structured, hazard-specific datasets, including synthetically generated NumPy samples and a wildfire dataset incorporating NASA FIRMS observations. Inputs vary by hazard: rainfall, water level, slope, and drainage for floods; temperature, humidity, wind, and vegetation for fire; and seismic or atmospheric indicators for other events.</p></div>
+            <div><h4>Evaluation and implementation</h4><p>The codebase includes base-versus-TrustNet confusion-matrix evaluation and saved models and feature scalers. Inference is exposed through a Gradio interface and the ClimateStrike iOS application. The repository does not establish a single aggregate accuracy figure across all seven hazards.</p></div>
+          </div>
+          <div class="project-card-links"><a href="https://github.com/sharktide/ClimateStrike-Core" target="_blank" rel="noopener noreferrer">Research code <span aria-hidden="true">↗</span></a>
             <a href="https://apps.apple.com/us/app/climatestrike-ai/id6755887336" target="_blank" rel="noopener noreferrer">iOS application <span aria-hidden="true">↗</span></a></div>
         </article>
         <article class="software-entry project-card">
           <a class="project-card-media" href="https://recyclesmart.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Visit RecycleSmart website"><img src="Screenshot%202026-11-20%20142555.png" alt="RecycleSmart research screenshot" loading="lazy" decoding="async"></a>
-          <h3>Automated recyclable-material sorting</h3>
-          <p class="project-card-summary">Developed an AI-based image classification system designed to identify everyday recyclable materials and support more accurate sorting.</p>
-          <div class="project-card-details"><div><h4>Research focus</h4><p>Computer vision and classification approaches to recyclable-material recognition.</p></div>
-            <div><h4>Project approach</h4><p>Focused on using image recognition to distinguish recyclable materials and demonstrate how automated sorting could support more effective recycling.</p></div></div>
-          <div class="project-card-links"><a href="https://github.com/sharktide/recyclebot" target="_blank" rel="noopener noreferrer">Project repository <span aria-hidden="true">↗</span></a></div>
+          <h3>Automated recyclable-material classification with computer vision</h3>
+          <p class="project-card-summary"><strong>RecycleSmart.</strong> Studied image-based classification as a way to reduce contamination caused by incorrectly sorted recyclables. Developed a five-class classifier distinguishing glass, metal, paperboard, polystyrene plastic, and other recyclable plastic. The inference pipeline combines predictions from two TensorFlow/Keras models using an equally weighted probability ensemble, assigning each image to the class with the highest combined score.</p>
+          <div class="project-card-details">
+            <div><h4>Methodology</h4><p>Images are resized to 240 × 240 pixels and passed to both models. Their class-probability vectors are averaged at 0.5/0.5 weighting before an argmax decision. This approach explores whether combining independently trained classifiers can support accessible, automated material identification.</p></div>
+            <div><h4>Reported results and limitations</h4><p>The project README reports 20 correct classifications out of 25 test images (80% accuracy) across the five categories, with approximately 55% average confidence for correct predictions. This small reported evaluation is preliminary rather than evidence of generalization to large-scale recycling streams.</p></div>
+          </div>
+          <div class="project-card-links"><a href="https://github.com/sharktide/recyclebot" target="_blank" rel="noopener noreferrer">Research code <span aria-hidden="true">↗</span></a></div>
         </article>
       </div>
     </section>
