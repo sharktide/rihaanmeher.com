@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" role="img" aria-labelledby="title desc">
+<title id="title">Open-source software and developer tooling</title><desc id="desc">A connected code editor, source-control branches, and terminal illustrating collaborative software development.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#f2f6fa"/><stop offset="1" stop-color="#e8f0f6"/></linearGradient></defs>
+<rect width="1200" height="380" rx="16" fill="url(#bg)"/>
+<g fill="none" stroke="#c4d3df" stroke-width="2"><path d="M100 325H1090M100 64H1090"/><path d="M158 40V350M1043 40V350" stroke-dasharray="5 8"/></g>
+<rect x="155" y="74" width="545" height="230" rx="15" fill="#fff" stroke="#b4c8d8" stroke-width="2"/>
+<path d="M155 89a15 15 0 0 1 15-15h515a15 15 0 0 1 15 15v31H155z" fill="#dfeaf2"/>
+<circle cx="181" cy="97" r="6" fill="#88a9be"/><circle cx="202" cy="97" r="6" fill="#88a9be"/><circle cx="223" cy="97" r="6" fill="#88a9be"/>
+<g font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="21" fill="#34556e">
+<text x="190" y="165">def contribute(project):</text>
+<text x="218" y="204" fill="#487b92">review = test(project)</text>
+<text x="218" y="243" fill="#487b92">return collaborate(review)</text>
+</g>
+<path d="M725 195h92" stroke="#799db2" stroke-width="3" stroke-dasharray="7 9"/>
+<g fill="none" stroke="#507c99" stroke-width="6" stroke-linecap="round"><path d="M866 120v135m0-94h130v-47m-130 100h130v47"/></g>
+<circle cx="866" cy="120" r="14" fill="#457e9f"/><circle cx="866" cy="255" r="14" fill="#457e9f"/><circle cx="996" cy="114" r="14" fill="#7da8c0"/><circle cx="996" cy="261" r="14" fill="#7da8c0"/>
+</svg>
