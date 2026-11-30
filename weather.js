@@ -152,19 +152,22 @@
     for(const side of [-1,1]){
       const x=side<0?width*.105:width*.895;
       const y=height*.20+Math.sin(clock*.0002+side)*42;
+      ctx.save();
       ctx.translate(x,y);
       ctx.scale(side,1);
       ctx.beginPath();
-      ctx.moveTo(0,0);
-      ctx.lineTo(14,43);ctx.lineTo(-5,73);ctx.lineTo(10,110);
-      ctx.lineTo(-24,166);ctx.lineTo(2,136);ctx.lineTo(-3,100);
-      ctx.lineTo(26,57);
-      ctx.strokeStyle=themeDark?"rgba(255,221,132,.82)":"rgba(188,139,45,.72)";
-      ctx.globalAlpha=power*.98;
-      ctx.shadowBlur=32;ctx.shadowColor="#f6d58e";
-      ctx.lineWidth=2.65;ctx.stroke();
-      ctx.shadowBlur=0;
-      ctx.setTransform(scale,0,0,scale,0,0);
+      ctx.moveTo(8,0);
+      ctx.lineTo(42,0);
+      ctx.lineTo(17,62);
+      ctx.lineTo(42,62);
+      ctx.lineTo(-24,166);
+      ctx.lineTo(-5,88);
+      ctx.lineTo(-28,88);
+      ctx.closePath();
+      ctx.fillStyle="#facc15";
+      ctx.globalAlpha=power;
+      ctx.fill();
+      ctx.restore();
     }
     ctx.restore();
   }

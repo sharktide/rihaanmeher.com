@@ -36,7 +36,7 @@
       <a class="site-name" href="#top" aria-label="Rihaan Meher, home">Rihaan Meher<span class="mark">.</span></a>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="#top">About</a>
-        <a href="#projects">Projects</a>
+        <a href="#research">Research</a>
         <a href="#experience">Experience</a>
         <a href="#honors">Honors</a>
         <a href="#skills">Skills</a>
@@ -49,12 +49,11 @@
   <main class="page" id="content">
     <section class="introduction" id="top" aria-labelledby="name-heading">
       <div class="intro-main">
-        <p class="eyebrow">STUDENT RESEARCHER <span aria-hidden="true">/</span> SOFTWARE DEVELOPER</p>
         <h1 id="name-heading">Rihaan Meher</h1>
         <p class="lead">I'm a high school student interested in the intersection of <strong>environmental science, artificial intelligence, and technology.</strong></p>
         <p class="intro-detail">My work ranges from machine-learning research addressing environmental challenges to open-source programming tools and AI infrastructure. I enjoy investigating problems, developing systems, and making ideas practical.</p>
         <div class="intro-links">
-          <a href="#projects">Explore my projects <span aria-hidden="true">↓</span></a>
+          <a href="#research">Explore my research <span aria-hidden="true">↓</span></a>
           <a href="https://github.com/sharktide" target="_blank" rel="noopener noreferrer">View GitHub profile <span aria-hidden="true">↗</span></a>
         </div>
       </div>
@@ -69,39 +68,49 @@
       </aside>
     </section>
 
-    <section class="content-section projects-section" id="projects" aria-labelledby="projects-heading">
+    <section class="content-section projects-section" id="research" aria-labelledby="research-heading">
       <div class="section-header">
-        <div><h2 id="projects-heading">Projects</h2></div>
-        <p class="section-intro">Research and software projects spanning artificial intelligence, engineering, and sustainability.</p>
+        <div><h2 id="research-heading">Research</h2></div>
       </div>
+      <div class="projects-grid research-grid">
+        <article class="software-entry project-card">
+          <a class="project-card-media" href="https://climatestrikeai.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Visit ClimateStrike AI website"><img src="Screenshot%202026-11-20%20142542.png" alt="ClimateStrike AI application screenshot" loading="lazy" decoding="async"></a>
+          <h3>Early prediction of natural disasters using machine learning</h3>
+          <p class="project-card-summary"><strong>ClimateStrike AI.</strong> Investigated whether lightweight, hazard-specific neural networks can estimate the likelihood of natural disasters from environmental and geophysical measurements. The framework implements seven prediction families covering wildfires, riverine floods, pluvial floods, flash floods, earthquakes, hurricanes, and tornadoes. Each base model has an optional TrustNet companion that scores the inputs separately, with the application combining the two outputs to produce a risk estimate.</p>
+          <div class="project-card-details">
+            <div><h4>Methodology</h4><p>Trained TensorFlow/Keras models on structured, hazard-specific datasets, including synthetically generated NumPy samples and a wildfire dataset incorporating NASA FIRMS observations. Inputs vary by hazard: rainfall, water level, slope, and drainage for floods; temperature, humidity, wind, and vegetation for fire; and seismic or atmospheric indicators for other events.</p></div>
+            <div><h4>Evaluation and implementation</h4><p>The codebase includes base-versus-TrustNet confusion-matrix evaluation and saved models and feature scalers. Inference is exposed through a Gradio interface and the ClimateStrike iOS application. The repository does not establish a single aggregate accuracy figure across all seven hazards.</p></div>
+          </div>
+          <div class="project-card-links"><a href="https://github.com/sharktide/ClimateStrike-Core" target="_blank" rel="noopener noreferrer">Research code <span aria-hidden="true">↗</span></a>
+            <a href="https://apps.apple.com/us/app/climatestrike-ai/id6755887336" target="_blank" rel="noopener noreferrer">iOS application <span aria-hidden="true">↗</span></a></div>
+        </article>
+        <article class="software-entry project-card">
+          <a class="project-card-media" href="https://recyclesmart.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Visit RecycleSmart website"><img src="Screenshot%202026-11-20%20142555.png" alt="RecycleSmart research screenshot" loading="lazy" decoding="async"></a>
+          <h3>Automated recyclable-material classification with computer vision</h3>
+          <p class="project-card-summary"><strong>RecycleSmart.</strong> Studied image-based classification as a way to reduce contamination caused by incorrectly sorted recyclables. Developed a five-class classifier distinguishing glass, metal, paperboard, polystyrene plastic, and other recyclable plastic. The inference pipeline combines predictions from two TensorFlow/Keras models using an equally weighted probability ensemble, assigning each image to the class with the highest combined score.</p>
+          <div class="project-card-details">
+            <div><h4>Methodology</h4><p>Images are resized to 240 × 240 pixels and passed to both models. Their class-probability vectors are averaged at 0.5/0.5 weighting before an argmax decision. This approach explores whether combining independently trained classifiers can support accessible, automated material identification.</p></div>
+            <div><h4>Reported results and limitations</h4><p>The project README reports 20 correct classifications out of 25 test images (80% accuracy) across the five categories, with approximately 55% average confidence for correct predictions. This small reported evaluation is preliminary rather than evidence of generalization to large-scale recycling streams.</p></div>
+          </div>
+          <div class="project-card-links"><a href="https://github.com/sharktide/recyclebot" target="_blank" rel="noopener noreferrer">Research code <span aria-hidden="true">↗</span></a></div>
+        </article>
+      </div>
+    </section>
 
-      <div class="projects-grid">
+    <section class="content-section" id="experience" aria-labelledby="experience-heading">
+      <div class="section-header">
+        <div><h2 id="experience-heading">Experience</h2></div>
+      </div>
+      <div class="projects-grid experience-projects">
         <article class="software-entry project-card">
           <a class="project-card-media" href="https://inferenceport.ai" target="_blank" rel="noopener noreferrer" aria-label="Visit InferencePort AI website"><img src="Screenshot%202026-11-20%20142520.png" alt="InferencePort AI platform screenshot" loading="lazy" decoding="async"></a>
-          <h3>InferencePort AI</h3>
-          <p class="project-card-summary">Founded and developed <strong>InferencePort AI</strong>, a cloud AI infrastructure platform that brings multiple model providers and workloads together through a unified API. I build its backend, developer tools, and user-facing services, from inference routing to deployment and security features.</p>
+          <h3>InferencePort LLC (InferencePort AI)</h3>
+          <p class="project-card-summary">Founded <strong>InferencePort LLC</strong>, the company behind InferencePort AI, a cloud AI infrastructure platform that brings multiple model providers and workloads together through a unified API. I lead the company's technical and product development, overseeing its backend infrastructure, developer tools, and user-facing services.</p>
           <div class="project-card-details">
             <div><h4>Engineering focus</h4><p>Designing scalable APIs, multi-provider model routing, cloud integrations, and practical infrastructure for developers.</p></div>
             <div><h4>Selected work</h4><p>Built support for text, image, video, audio, and other AI workloads alongside a developer console, desktop application, managed deployments, and storage services.</p></div>
           </div>
           <div class="project-card-links"><a href="https://inferenceport.ai" target="_blank" rel="noopener noreferrer">inferenceport.ai <span aria-hidden="true">↗</span></a></div></article>
-        <article class="software-entry project-card">
-          <a class="project-card-media" href="https://climatestrikeai.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Visit ClimateStrike AI website"><img src="Screenshot%202026-11-20%20142542.png" alt="ClimateStrike AI application screenshot" loading="lazy" decoding="async"></a>
-          <h3>AI systems for early prediction of natural disasters</h3>
-          <p class="project-card-summary">Designed lightweight, efficient machine-learning systems for early prediction of natural disasters and developed <strong>ClimateStrike AI</strong>, an iOS application bringing the work into an accessible interface.</p>
-          <div class="project-card-details"><div><h4>Research focus</h4><p>Efficient predictive modeling and practical applications of AI in natural-disaster awareness.</p></div>
-            <div><h4>Application</h4><p>Built an accessible iOS experience for exploring the prediction system and making the research easier to understand and use.</p></div></div>
-          <div class="project-card-links"><a href="https://github.com/sharktide/ClimateStrike-App" target="_blank" rel="noopener noreferrer">Project repository <span aria-hidden="true">↗</span></a>
-            <a href="https://apps.apple.com/us/app/climatestrike-ai/id6755887336" target="_blank" rel="noopener noreferrer">iOS application <span aria-hidden="true">↗</span></a></div>
-        </article>
-        <article class="software-entry project-card">
-          <a class="project-card-media" href="https://recyclesmart.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Visit RecycleSmart website"><img src="Screenshot%202026-11-20%20142555.png" alt="RecycleSmart research screenshot" loading="lazy" decoding="async"></a>
-          <h3>Automated recyclable-material sorting</h3>
-          <p class="project-card-summary">Developed an AI-based image classification system designed to identify everyday recyclable materials and support more accurate sorting.</p>
-          <div class="project-card-details"><div><h4>Research focus</h4><p>Computer vision and classification approaches to recyclable-material recognition.</p></div>
-            <div><h4>Project approach</h4><p>Focused on using image recognition to distinguish recyclable materials and demonstrate how automated sorting could support more effective recycling.</p></div></div>
-          <div class="project-card-links"><a href="https://github.com/sharktide/recyclebot" target="_blank" rel="noopener noreferrer">Project repository <span aria-hidden="true">↗</span></a></div>
-        </article>
         <article class="software-entry project-card">
           <a class="project-card-media" href="https://restructuredpython.rf.gd" target="_blank" rel="noopener noreferrer" aria-label="Visit reStructuredPython website"><img src="Screenshot%202026-11-20%20142629.png" alt="reStructuredPython project screenshot" loading="lazy" decoding="async"></a>
           <h3>reStructuredPython</h3>
@@ -112,44 +121,39 @@
           </div>
           <div class="project-card-links"><a href="https://github.com/sharktide/restructuredpython" target="_blank" rel="noopener noreferrer">View source code <span aria-hidden="true">↗</span></a></div></article>
       </div>
-    </section>
-
-    <section class="content-section" id="experience" aria-labelledby="experience-heading">
-      <div class="section-header">
-        <div><h2 id="experience-heading">Experience</h2></div>
-      </div>
-      <div class="experience-entry">
-        <div class="experience-meta">OPEN-SOURCE CONTRIBUTIONS</div>
-        <div class="experience-body">
-          <h3>Contributing to developer tools and machine learning</h3>
-          <p>I've contributed to open-source projects including CPython, TensorFlow, JAX, GitHub Linguist, and Pollinations. I've also created TextMate syntax-highlighting grammars used by GitHub.</p>
-          <div class="project-links">
-            <a href="https://github.com/python/cpython" target="_blank" rel="noopener noreferrer">CPython ↗</a>
-            <a href="https://github.com/tensorflow/tensorflow" target="_blank" rel="noopener noreferrer">TensorFlow ↗</a>
-            <a href="https://github.com/jax-ml/jax" target="_blank" rel="noopener noreferrer">JAX ↗</a>
-            <a href="https://github.com/github-linguist/linguist" target="_blank" rel="noopener noreferrer">GitHub Linguist ↗</a>
-            <a href="https://github.com/pollinations/pollinations" target="_blank" rel="noopener noreferrer">Pollinations ↗</a>
+      <div class="projects-grid experience-more">
+        <article class="software-entry project-card">
+          <a class="project-card-media" href="https://github.com/sharktide" target="_blank" rel="noopener noreferrer" aria-label="Explore open-source contributions on GitHub"><img src="open_source_software.jpeg" alt="Open-source software illustration" loading="lazy" decoding="async"></a>
+          <div class="experience-card-category">OPEN-SOURCE CONTRIBUTIONS</div>
+          <h3>Contributions to developer tools and machine learning</h3>
+          <p class="project-card-summary">Contributions to open-source projects span programming languages, machine-learning frameworks, and developer infrastructure, including CPython, TensorFlow, JAX, GitHub Linguist, and Pollinations. My work also includes creating TextMate syntax-highlighting grammars used by GitHub.</p>
+          <div class="project-card-details"><div><h4>Engineering focus</h4><p>Language tooling, syntax recognition, machine-learning ecosystems, and integrations with open-source AI infrastructure.</p></div><div><h4>Development workflow</h4><p>Working within established codebases and their contribution processes, with attention to compatibility, maintainability, and developer experience.</p></div></div>
+          <div class="project-card-links">
+            <a href="https://github.com/python/cpython" target="_blank" rel="noopener noreferrer">CPython <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/tensorflow/tensorflow" target="_blank" rel="noopener noreferrer">TensorFlow <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/jax-ml/jax" target="_blank" rel="noopener noreferrer">JAX <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/github-linguist/linguist" target="_blank" rel="noopener noreferrer">GitHub Linguist <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/pollinations/pollinations" target="_blank" rel="noopener noreferrer">Pollinations <span aria-hidden="true">↗</span></a>
           </div>
-        </div>
-      </div>
-      <div class="experience-entry">
-        <div class="experience-meta">SECURITY RESEARCH</div>
-        <div class="experience-body">
-          <h3>Independent security research</h3>
-          <p>Conduct vulnerability research and security testing through Bugcrowd, with an interest in identifying and improving software security issues.</p>
-          <div class="project-links"><a href="https://github.com/sharktide" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a></div>
-        </div>
+        </article>
+        <article class="software-entry project-card">
+          <a class="project-card-media" href="https://github.com/sharktide" target="_blank" rel="noopener noreferrer" aria-label="Explore penetration testing experience on GitHub"><img src="images.jpg" alt="Cybersecurity and penetration testing illustration" loading="lazy" decoding="async"></a>
+          <div class="experience-card-category">PENETRATION TESTING</div>
+          <h3>Independent penetration testing and vulnerability assessment</h3>
+          <p class="project-card-summary">Conduct authorized penetration testing and vulnerability assessments through Bugcrowd, focusing on live applications and real-world software systems within defined program scopes.</p>
+          <div class="project-card-details"><div><h4>Testing focus</h4><p>Live application security, software trust boundaries, and the security of AI-enabled systems.</p></div><div><h4>Responsible disclosure</h4><p>Assessing security behavior within authorized scopes, documenting findings, and reporting potential vulnerabilities through established disclosure channels.</p></div></div>
+          <div class="project-card-links"><a href="https://github.com/sharktide" target="_blank" rel="noopener noreferrer">GitHub profile <span aria-hidden="true">↗</span></a></div>
+        </article>
       </div>
     </section>
 
     <section class="content-section" id="honors" aria-labelledby="honors-heading">
       <div class="section-header">
         <div><h2 id="honors-heading">Honors &amp; awards</h2></div>
-        <p class="section-intro">Selected recognition from science fairs and research competitions.</p>
       </div>
       <div class="honors-list">
         <article class="honors-group">
-          <div class="honors-group-heading"><h3>ClimateStrike</h3><span>2025–26</span></div>
+          <div class="honors-group-heading"><h3>AI for Natural Disaster Prediction</h3><span>2025–26</span></div>
           <ul class="award-list">
             <li><strong>1st Place</strong><span>Palm Beach County Regional Science &amp; Engineering Fair</span></li>
             <li><strong>2nd Place</strong><span>Florida State Science &amp; Engineering Fair</span></li>
@@ -158,7 +162,7 @@
           </ul>
         </article>
         <article class="honors-group">
-          <div class="honors-group-heading"><h3>RecycleSmart</h3><span>2024–25</span></div>
+          <div class="honors-group-heading"><h3>AI for Recyclable Material Classification</h3><span>2024–25</span></div>
           <ul class="award-list">
             <li><strong>1st Place · Environmental Category</strong><span>Florida Junior Academy of Sciences</span></li>
             <li><strong>2nd Place</strong><span>Palm Beach County Regional Science &amp; Engineering Fair</span></li>
@@ -178,7 +182,7 @@
         <div class="experience-body">
           <dl class="skills-list">
             <div><dt>Languages</dt><dd>Python, C, C++, C#, JavaScript, TypeScript, Rust, HTML/CSS, PowerShell, LiveScript, reStructuredPython</dd></div>
-            <div><dt>AI &amp; scientific computing</dt><dd>TensorFlow, PyTorch, JAX/Flax, NumPy, Pandas, Gradio</dd></div>
+            <div><dt>AI &amp; scientific computing</dt><dd>TensorFlow, PyTorch, JAX/Flax, NumPy, Pandas, Gradio, AI Model Management &amp; Agent Orchestration</dd></div>
             <div><dt>Development</dt><dd>FastAPI, Django, Flask, Express, PostgreSQL, Uvicorn, PyBind, GitHub Actions, Bazel/Starlark, MSBuild</dd></div>
             <div><dt>Cloud &amp; platforms</dt><dd>AWS, Azure, Google Cloud, Oracle Cloud, Cloudflare, Hugging Face, Linux</dd></div>
           </dl>
