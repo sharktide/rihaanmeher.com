@@ -152,9 +152,22 @@
     for(const side of [-1,1]){
       const x=side<0?width*.105:width*.895;
       const y=height*.20+Math.sin(clock*.0002+side)*42;
+      ctx.save();
+      ctx.translate(x,y);
+      ctx.scale(side,1);
+      ctx.beginPath();
+      ctx.moveTo(8,0);
+      ctx.lineTo(42,0);
+      ctx.lineTo(17,62);
+      ctx.lineTo(42,62);
+      ctx.lineTo(-24,166);
+      ctx.lineTo(-5,88);
+      ctx.lineTo(-28,88);
+      ctx.closePath();
       ctx.fillStyle="#facc15";
-      ctx.globalAlpha=1;
-      ctx.fillRect(x-22,y,44,44);
+      ctx.globalAlpha=power;
+      ctx.fill();
+      ctx.restore();
     }
     ctx.restore();
   }
