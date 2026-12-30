@@ -209,7 +209,7 @@ h1, h2, h3, h4 { line-height: 1.23; }
   .site-nav a, .header-external { transition: none; }
 }
 
-/* Scroll-linked cloud, rain and lightning layer, adapted from InferencePort-Web.
+/* Scroll-linked cloud and rain layer, adapted from InferencePort-Web.
    Visible in the margins, behind the portfolio content, without blocking links. */
 body { isolation: isolate; }
 .portfolio-weather {
