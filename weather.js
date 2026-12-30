@@ -1,6 +1,6 @@
 /**
  * Portfolio atmospheric scroll layer, adapted from InferencePort-Web.
- * Soft multi-depth clouds, water, light rain and low-intensity electric glow.
+ * Soft multi-depth clouds, water and light rain.
  * One composited 2D canvas, not a second WebGL renderer, no remote textures.
  * Full-viewport painting plus a smooth center falloff avoids clipped cloud art.
  * Scroll moves every layer continuously; the nearest product adjusts intensity.
@@ -143,35 +143,6 @@
     ctx.restore();
   }
 
-  function electricPass(weight) {
-    if(weight<.02)return;
-    // No strobing / random flashes: a slowly breathing conductor glow.
-    const breath=.84+.16*Math.sin(clock*.00055);
-    const power=clamp(weight*breath);
-    ctx.save();
-    for(const side of [-1,1]){
-      const x=side<0?width*.105:width*.895;
-      const y=height*.20+Math.sin(clock*.0002+side)*42;
-      ctx.save();
-      ctx.translate(x,y);
-      ctx.scale(side,1);
-      ctx.beginPath();
-      ctx.moveTo(8,0);
-      ctx.lineTo(42,0);
-      ctx.lineTo(17,62);
-      ctx.lineTo(42,62);
-      ctx.lineTo(-24,166);
-      ctx.lineTo(-5,88);
-      ctx.lineTo(-28,88);
-      ctx.closePath();
-      ctx.fillStyle="#facc15";
-      ctx.globalAlpha=power;
-      ctx.fill();
-      ctx.restore();
-    }
-    ctx.restore();
-  }
-
   function softenCenter() {
     // Preserve natural transparent clouds, with a long gradient toward the
     // center instead of cutting the scene into narrow cropped side stickers.
@@ -196,16 +167,13 @@
     ctx.clearRect(0,0,width,height);
     const projects=influence("projects",1500);
     const experience=influence("experience",1500);
-    const honors=influence("honors",1550);
     const skills=influence("skills",1500);
     cloudPass();
     rainPass(Math.max(projects*1.0,experience*.75,skills*.6,.58));
     waterPass(Math.max(projects*.7,skills*.5,.15));
-    electricPass(Math.max(experience*.8,honors*1.1,.62));
     softenCenter();
     // Choose the closest active product, not whichever section appears first.
-    const nearest=[["rain",projects],["charged",experience],
-      ["electric",honors],["mist",skills]]
+    const nearest=[["rain",projects],["mist",skills]]
       .reduce((best,entry)=>entry[1]>best[1]?entry:best,["cloud",.32]);
     host.dataset.phase=nearest[0];
     host.dataset.weatherScroll=Math.round(scroll);
